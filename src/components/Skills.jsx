@@ -185,7 +185,7 @@ export default function Skills() {
                   key={skill.name}
                   name={skill.name}
                   percent={skill.percent}
-                  size={cluster.isFlutter && skill.name === 'Flutter' ? 90 : 70}
+                  size={56}
                   isFlutter={cluster.isFlutter && skill.name === 'Flutter'}
                   inView={inView}
                 />
@@ -199,16 +199,18 @@ export default function Skills() {
         /* ---- Skills Base (Mobile) ---- */
         .skills__grid {
           display: grid;
-          grid-template-columns: 1fr;
-          gap: var(--space-md);
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.75rem;
         }
 
         .skills__card {
           background: var(--bg-card);
           border: 1px solid var(--glass-border);
           border-radius: 8px;
-          padding: var(--space-md);
+          padding: 0.75rem;
           transition: border-color 0.3s ease;
+          display: flex;
+          flex-direction: column;
         }
         .skills__card:hover {
           border-color: var(--card-hover-border);
@@ -227,29 +229,31 @@ export default function Skills() {
           margin-bottom: var(--space-xs);
         }
         .skills__card-icon {
-          font-size: 1.4rem;
+          font-size: 1.1rem;
           display: flex;
         }
         .skills__card-title {
           font-family: var(--font-heading);
-          font-size: var(--text-h2);
+          font-size: 0.85rem;
           font-weight: 600;
           color: var(--text-primary);
         }
 
         .skills__card-tagline {
           font-family: var(--font-mono);
-          font-size: var(--text-mono);
+          font-size: 0.65rem;
           color: var(--flutter-gold);
-          margin-bottom: var(--space-sm);
+          margin-bottom: 0.4rem;
           opacity: 0.8;
+          line-height: 1.3;
         }
 
         .skills__rings {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
-          gap: var(--space-sm);
+          gap: 0.5rem;
+          margin-top: auto;
         }
 
         /* Skill Ring */
@@ -261,12 +265,12 @@ export default function Skills() {
         }
         .skill-ring__label {
           font-family: var(--font-mono);
-          font-size: var(--text-mono);
+          font-size: 0.6rem;
           white-space: nowrap;
         }
         .skill-ring__expert {
           font-family: var(--font-mono);
-          font-size: 0.7rem;
+          font-size: 0.55rem;
           color: var(--flutter-gold);
           text-transform: uppercase;
           letter-spacing: 1px;
@@ -276,14 +280,14 @@ export default function Skills() {
         /* ---- Tablet (768px) ---- */
         @media (min-width: 768px) {
           .skills__grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
           }
         }
 
         /* ---- Desktop (1024px) ---- */
         @media (min-width: 1024px) {
           .skills__grid {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
           }
         }
 
