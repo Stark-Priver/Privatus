@@ -1,0 +1,298 @@
+/* ============================================
+   Skills Component — Mobile-First
+   Clustered skill cards with animated rings.
+   Flutter prominently featured with gold styling.
+   ============================================ */
+import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
+import { useInView } from 'react-intersection-observer';
+import {
+  SiFlutter,
+  SiGo,
+  SiPython,
+  SiPostgresql,
+  SiFigma,
+  SiAdobepremierepro,
+  SiGit,
+} from 'react-icons/si';
+
+/* ---- Skill Ring SVG ---- */
+function SkillRing({ name, percent, size = 70, isFlutter = false, inView }) {
+  const radius = (size - 8) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (percent / 100) * circumference;
+  const strokeColor = isFlutter ? 'var(--flutter-gold)' : 'var(--accent-cyan)';
+
+  return (
+    <div className="skill-ring" style={{ width: size, textAlign: 'center' }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        {/* Track ring */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="var(--glass-border)"
+          strokeWidth="4"
+        />
+        {/* Progress ring */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={inView ? offset : circumference}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          style={{ transition: 'stroke-dashoffset 1s ease-out' }}
+        />
+      </svg>
+      <span
+        className="skill-ring__label"
+        style={{ color: isFlutter ? 'var(--flutter-gold)' : 'var(--text-muted)' }}
+      >
+        {name}
+      </span>
+      {isFlutter && <span className="skill-ring__expert">Expert</span>}
+    </div>
+  );
+}
+
+/* ---- Cluster Data ---- */
+const clusters = [
+  {
+    icon: <SiFlutter />,
+    title: 'Cross-Platform Mobile',
+    isFlutter: true,
+    tagline: 'Cross-platform iOS & Android — single codebase, native performance',
+    skills: [
+      { name: 'Flutter', percent: 95 },
+      { name: 'React Native', percent: 72 },
+      { name: 'Dart', percent: 90 },
+    ],
+  },
+  {
+    icon: <SiGo />,
+    title: 'Backend Engineering',
+    skills: [
+      { name: 'Go', percent: 78 },
+      { name: 'Django', percent: 80 },
+      { name: 'FastAPI', percent: 82 },
+      { name: 'REST APIs', percent: 88 },
+    ],
+  },
+  {
+    icon: <SiPython />,
+    title: 'AI & Machine Learning',
+    skills: [
+      { name: 'Python', percent: 85 },
+      { name: 'ML Integration', percent: 75 },
+      { name: 'Data Pipelines', percent: 70 },
+    ],
+  },
+  {
+    icon: <SiPostgresql />,
+    title: 'Database',
+    skills: [
+      { name: 'PostgreSQL', percent: 82 },
+      { name: 'SQLite', percent: 80 },
+      { name: 'Schema Design', percent: 78 },
+    ],
+  },
+  {
+    icon: <SiFigma />,
+    title: 'UI/UX Design',
+    skills: [
+      { name: 'Figma', percent: 85 },
+      { name: 'Adobe XD', percent: 78 },
+      { name: 'Design Systems', percent: 80 },
+    ],
+  },
+  {
+    icon: <SiAdobepremierepro />,
+    title: 'Multimedia Production',
+    skills: [
+      { name: 'After Effects', percent: 75 },
+      { name: 'Premiere Pro', percent: 78 },
+      { name: 'Photoshop', percent: 80 },
+      { name: 'Audition', percent: 70 },
+    ],
+  },
+  {
+    icon: <SiGit />,
+    title: 'Tools & DevOps',
+    skills: [
+      { name: 'Git', percent: 88 },
+      { name: 'GitHub', percent: 85 },
+      { name: 'Linux', percent: 75 },
+      { name: 'Postman', percent: 80 },
+    ],
+  },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay: i * 0.08 },
+  }),
+};
+
+export default function Skills() {
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+
+  return (
+    <section className="skills section" id="skills" ref={ref}>
+      <motion.h2
+        className="section__title"
+        variants={fadeUp}
+        initial="hidden"
+        animate={inView ? 'visible' : 'hidden'}
+      >
+        Skills & Expertise
+      </motion.h2>
+
+      <div className="skills__grid">
+        {clusters.map((cluster, i) => (
+          <motion.div
+            key={cluster.title}
+            className={`skills__card ${cluster.isFlutter ? 'skills__card--flutter' : ''}`}
+            variants={fadeUp}
+            initial="hidden"
+            animate={inView ? 'visible' : 'hidden'}
+            custom={i}
+          >
+            <div className="skills__card-header">
+              <span
+                className="skills__card-icon"
+                style={{ color: cluster.isFlutter ? 'var(--flutter-gold)' : 'var(--accent-cyan)' }}
+              >
+                {cluster.icon}
+              </span>
+              <h3 className="skills__card-title">{cluster.title}</h3>
+            </div>
+
+            {cluster.tagline && (
+              <p className="skills__card-tagline">{cluster.tagline}</p>
+            )}
+
+            <div className="skills__rings">
+              {cluster.skills.map((skill) => (
+                <SkillRing
+                  key={skill.name}
+                  name={skill.name}
+                  percent={skill.percent}
+                  size={cluster.isFlutter && skill.name === 'Flutter' ? 90 : 70}
+                  isFlutter={cluster.isFlutter && skill.name === 'Flutter'}
+                  inView={inView}
+                />
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      <style>{`
+        /* ---- Skills Base (Mobile) ---- */
+        .skills__grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: var(--space-md);
+        }
+
+        .skills__card {
+          background: var(--bg-card);
+          border: 1px solid var(--glass-border);
+          border-radius: 8px;
+          padding: var(--space-md);
+          transition: border-color 0.3s ease;
+        }
+        .skills__card:hover {
+          border-color: var(--card-hover-border);
+        }
+        .skills__card--flutter {
+          border-color: rgba(255, 215, 0, 0.2);
+        }
+        .skills__card--flutter:hover {
+          border-color: rgba(255, 215, 0, 0.45);
+        }
+
+        .skills__card-header {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          margin-bottom: var(--space-xs);
+        }
+        .skills__card-icon {
+          font-size: 1.4rem;
+          display: flex;
+        }
+        .skills__card-title {
+          font-family: var(--font-heading);
+          font-size: var(--text-h2);
+          font-weight: 600;
+          color: var(--text-primary);
+        }
+
+        .skills__card-tagline {
+          font-family: var(--font-mono);
+          font-size: var(--text-mono);
+          color: var(--flutter-gold);
+          margin-bottom: var(--space-sm);
+          opacity: 0.8;
+        }
+
+        .skills__rings {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: var(--space-sm);
+        }
+
+        /* Skill Ring */
+        .skill-ring {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.25rem;
+        }
+        .skill-ring__label {
+          font-family: var(--font-mono);
+          font-size: var(--text-mono);
+          white-space: nowrap;
+        }
+        .skill-ring__expert {
+          font-family: var(--font-mono);
+          font-size: 0.7rem;
+          color: var(--flutter-gold);
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          font-weight: 500;
+        }
+
+        /* ---- Tablet (768px) ---- */
+        @media (min-width: 768px) {
+          .skills__grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        /* ---- Desktop (1024px) ---- */
+        @media (min-width: 1024px) {
+          .skills__grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        @media (min-width: 1280px) {
+          .skills__grid {
+            grid-template-columns: repeat(4, 1fr);
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
