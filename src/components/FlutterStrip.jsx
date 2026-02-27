@@ -35,6 +35,10 @@ export default function FlutterStrip() {
           animation: marquee 30s linear infinite;
         }
 
+        .flutter-strip:hover .flutter-strip__track {
+          animation-play-state: paused;
+        }
+
         .flutter-strip__text {
           font-family: var(--font-mono);
           font-size: 14px;

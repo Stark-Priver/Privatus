@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion'; // eslint-disable-line no-unused-vars
 import { Link } from 'react-scroll';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
+import Logo from './Logo';
 
 const navLinks = [
   { to: 'about', label: 'About' },
@@ -45,7 +46,8 @@ export default function Navbar() {
           tabIndex={0}
           aria-label="Scroll to top"
         >
-          PC<span className="navbar__logo-dot">.</span>
+          <Logo size={34} />
+          <span className="navbar__logo-text">PC<span className="navbar__logo-dot">.</span></span>
         </Link>
 
         {/* Desktop Links */}
@@ -158,12 +160,21 @@ export default function Navbar() {
 
         /* Logo */
         .navbar__logo {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
           font-family: var(--font-heading);
           font-size: 1.4rem;
           font-weight: 600;
           color: var(--text-primary);
           cursor: pointer;
           letter-spacing: 0.5px;
+        }
+        .navbar__logo .logo-svg {
+          flex-shrink: 0;
+        }
+        .navbar__logo-text {
+          line-height: 1;
         }
         .navbar__logo-dot {
           color: var(--accent-cyan);

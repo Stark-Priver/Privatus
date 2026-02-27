@@ -3,10 +3,8 @@
    Full-viewport hero with typewriter subtitle,
    particle background, and conditional Three.js.
    ============================================ */
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
-import Particles from 'react-tsparticles';
-import { loadSlim } from 'tsparticles-slim';
 import { Link } from 'react-scroll';
 import { HiArrowDown } from 'react-icons/hi';
 
@@ -24,7 +22,6 @@ const subtitles = [
 
 export default function Hero() {
   const [isDesktop, setIsDesktop] = useState(false);
-  const [particleCount, setParticleCount] = useState(50);
 
   /* Typewriter state */
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -34,9 +31,7 @@ export default function Hero() {
   /* Detect screen size */
   useEffect(() => {
     const check = () => {
-      const w = window.innerWidth;
-      setIsDesktop(w >= 1024);
-      setParticleCount(w >= 1024 ? 120 : 50);
+      setIsDesktop(window.innerWidth >= 1024);
     };
     check();
     window.addEventListener('resize', check);
@@ -69,43 +64,8 @@ export default function Hero() {
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, currentIndex]);
 
-  /* Particle engine init */
-  const particlesInit = useCallback(async (engine) => {
-    await loadSlim(engine);
-  }, []);
-
-  const particlesConfig = {
-    fullScreen: false,
-    particles: {
-      number: { value: particleCount },
-      color: { value: '#00F5FF' },
-      opacity: { value: 0.15 },
-      size: { value: { min: 1, max: 2.5 } },
-      move: {
-        enable: true,
-        speed: 0.6,
-        direction: 'none',
-        outModes: 'out',
-      },
-      links: {
-        enable: true,
-        color: '#00F5FF',
-        opacity: 0.06,
-        distance: 130,
-      },
-    },
-    detectRetina: true,
-  };
-
   return (
     <section className="hero" id="hero">
-      {/* Particle Background */}
-      <Particles
-        className="hero__particles"
-        init={particlesInit}
-        options={particlesConfig}
-      />
-
       {/* Three.js Canvas — Desktop Only */}
       {isDesktop && (
         <Suspense fallback={null}>
@@ -184,12 +144,6 @@ export default function Hero() {
           justify-content: center;
           overflow: hidden;
           padding-top: var(--navbar-height);
-        }
-
-        .hero__particles {
-          position: absolute;
-          inset: 0;
-          z-index: 0;
         }
 
         .hero__content {

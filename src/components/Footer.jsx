@@ -3,6 +3,7 @@
    Tagline, social links, copyright.
    ============================================ */
 import { FiGithub, FiMail, FiPhone } from 'react-icons/fi';
+import Logo from './Logo';
 
 const currentYear = new Date().getFullYear();
 
@@ -12,7 +13,10 @@ export default function Footer() {
       <div className="footer__inner">
         {/* Name */}
         <div className="footer__brand">
-          <span className="footer__name">Privatus Cosmas</span>
+          <div className="footer__brand-row">
+            <Logo size={30} />
+            <span className="footer__name">Privatus Cosmas</span>
+          </div>
           <span className="footer__tagline">
             Crafting mobile experiences, one pixel at a time.
           </span>
@@ -73,6 +77,11 @@ export default function Footer() {
           flex-direction: column;
           align-items: center;
           gap: 0.25rem;
+        }
+        .footer__brand-row {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
         }
         .footer__name {
           font-family: var(--font-heading);
