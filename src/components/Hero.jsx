@@ -82,7 +82,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.1 }}
         >
           <img
-            src="/profileimage.png"
+            src={`${import.meta.env.BASE_URL}profileimage.png`}
             alt="Privatus Patrick Cosmas"
             className="hero__avatar-img"
           />
@@ -128,7 +128,7 @@ export default function Hero() {
           <Link to="projects" smooth duration={600} offset={-64}>
             <button className="hero__btn hero__btn--primary">View My Work</button>
           </Link>
-          <a href="/Privatus_Cosmas_CV.pdf" download>
+          <a href={`${import.meta.env.BASE_URL}Privatus_Cosmas_CV.pdf`} download>
             <button className="hero__btn hero__btn--secondary">Download CV</button>
           </a>
         </motion.div>

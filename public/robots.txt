@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stark-priver.github.io/Privatus/sitemap.xml

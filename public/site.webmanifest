@@ -1,0 +1,27 @@
+{
+  "name": "Privatus Cosmas — Portfolio",
+  "short_name": "PC Portfolio",
+  "description": "Full-Stack Mobile Developer & Flutter Cross-Platform Specialist",
+  "start_url": "/Privatus/",
+  "scope": "/Privatus/",
+  "display": "standalone",
+  "background_color": "#0A0A0F",
+  "theme_color": "#0A0A0F",
+  "icons": [
+    {
+      "src": "/Privatus/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/Privatus/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/Privatus/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
