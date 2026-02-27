@@ -7,48 +7,81 @@ import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
 import { useInView } from 'react-intersection-observer';
 import {
   SiFlutter,
+  SiDart,
+  SiReact,
   SiGo,
+  SiDjango,
+  SiFastapi,
   SiPython,
   SiPostgresql,
+  SiSqlite,
   SiFigma,
+  SiAdobexd,
+  SiAdobeaftereffects,
   SiAdobepremierepro,
+  SiAdobephotoshop,
+  SiAdobeaudition,
   SiGit,
+  SiGithub,
+  SiLinux,
+  SiPostman,
 } from 'react-icons/si';
+import { TbApi, TbBrain, TbDatabase } from 'react-icons/tb';
 
 /* ---- Skill Ring SVG ---- */
-function SkillRing({ name, percent, size = 70, isFlutter = false, inView }) {
+function SkillRing({ name, percent, size = 56, isFlutter = false, inView, icon }) {
   const radius = (size - 8) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (percent / 100) * circumference;
   const strokeColor = isFlutter ? 'var(--flutter-gold)' : 'var(--accent-cyan)';
+  const iconSize = size * 0.34;
 
   return (
     <div className="skill-ring" style={{ width: size, textAlign: 'center' }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        {/* Track ring */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="var(--glass-border)"
-          strokeWidth="4"
-        />
-        {/* Progress ring */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={strokeColor}
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={inView ? offset : circumference}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
-          style={{ transition: 'stroke-dashoffset 1s ease-out' }}
-        />
-      </svg>
+      <div className="skill-ring__svg-wrap" style={{ width: size, height: size, position: 'relative' }}>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+          {/* Track ring */}
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            fill="none"
+            stroke="var(--glass-border)"
+            strokeWidth="4"
+          />
+          {/* Progress ring */}
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            strokeDashoffset={inView ? offset : circumference}
+            transform={`rotate(-90 ${size / 2} ${size / 2})`}
+            style={{ transition: 'stroke-dashoffset 1s ease-out' }}
+          />
+        </svg>
+        {icon && (
+          <span
+            className="skill-ring__icon"
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              fontSize: iconSize,
+              color: isFlutter ? 'var(--flutter-gold)' : 'var(--accent-cyan)',
+              display: 'flex',
+              opacity: 0.85,
+            }}
+          >
+            {icon}
+          </span>
+        )}
+      </div>
       <span
         className="skill-ring__label"
         style={{ color: isFlutter ? 'var(--flutter-gold)' : 'var(--text-muted)' }}
@@ -68,66 +101,66 @@ const clusters = [
     isFlutter: true,
     tagline: 'Cross-platform iOS & Android — single codebase, native performance',
     skills: [
-      { name: 'Flutter', percent: 95 },
-      { name: 'React Native', percent: 72 },
-      { name: 'Dart', percent: 90 },
+      { name: 'Flutter', percent: 95, icon: <SiFlutter /> },
+      { name: 'React Native', percent: 72, icon: <SiReact /> },
+      { name: 'Dart', percent: 90, icon: <SiDart /> },
     ],
   },
   {
     icon: <SiGo />,
     title: 'Backend Engineering',
     skills: [
-      { name: 'Go', percent: 78 },
-      { name: 'Django', percent: 80 },
-      { name: 'FastAPI', percent: 82 },
-      { name: 'REST APIs', percent: 88 },
+      { name: 'Go', percent: 78, icon: <SiGo /> },
+      { name: 'Django', percent: 80, icon: <SiDjango /> },
+      { name: 'FastAPI', percent: 82, icon: <SiFastapi /> },
+      { name: 'REST APIs', percent: 88, icon: <TbApi /> },
     ],
   },
   {
     icon: <SiPython />,
     title: 'AI & Machine Learning',
     skills: [
-      { name: 'Python', percent: 85 },
-      { name: 'ML Integration', percent: 75 },
-      { name: 'Data Pipelines', percent: 70 },
+      { name: 'Python', percent: 85, icon: <SiPython /> },
+      { name: 'ML Integration', percent: 75, icon: <TbBrain /> },
+      { name: 'Data Pipelines', percent: 70, icon: <TbDatabase /> },
     ],
   },
   {
     icon: <SiPostgresql />,
     title: 'Database',
     skills: [
-      { name: 'PostgreSQL', percent: 82 },
-      { name: 'SQLite', percent: 80 },
-      { name: 'Schema Design', percent: 78 },
+      { name: 'PostgreSQL', percent: 82, icon: <SiPostgresql /> },
+      { name: 'SQLite', percent: 80, icon: <SiSqlite /> },
+      { name: 'Schema Design', percent: 78, icon: <TbDatabase /> },
     ],
   },
   {
     icon: <SiFigma />,
     title: 'UI/UX Design',
     skills: [
-      { name: 'Figma', percent: 85 },
-      { name: 'Adobe XD', percent: 78 },
-      { name: 'Design Systems', percent: 80 },
+      { name: 'Figma', percent: 85, icon: <SiFigma /> },
+      { name: 'Adobe XD', percent: 78, icon: <SiAdobexd /> },
+      { name: 'Design Systems', percent: 80, icon: <SiFigma /> },
     ],
   },
   {
     icon: <SiAdobepremierepro />,
     title: 'Multimedia Production',
     skills: [
-      { name: 'After Effects', percent: 75 },
-      { name: 'Premiere Pro', percent: 78 },
-      { name: 'Photoshop', percent: 80 },
-      { name: 'Audition', percent: 70 },
+      { name: 'After Effects', percent: 75, icon: <SiAdobeaftereffects /> },
+      { name: 'Premiere Pro', percent: 78, icon: <SiAdobepremierepro /> },
+      { name: 'Photoshop', percent: 80, icon: <SiAdobephotoshop /> },
+      { name: 'Audition', percent: 70, icon: <SiAdobeaudition /> },
     ],
   },
   {
     icon: <SiGit />,
     title: 'Tools & DevOps',
     skills: [
-      { name: 'Git', percent: 88 },
-      { name: 'GitHub', percent: 85 },
-      { name: 'Linux', percent: 75 },
-      { name: 'Postman', percent: 80 },
+      { name: 'Git', percent: 88, icon: <SiGit /> },
+      { name: 'GitHub', percent: 85, icon: <SiGithub /> },
+      { name: 'Linux', percent: 75, icon: <SiLinux /> },
+      { name: 'Postman', percent: 80, icon: <SiPostman /> },
     ],
   },
 ];
@@ -188,6 +221,7 @@ export default function Skills() {
                   size={56}
                   isFlutter={cluster.isFlutter && skill.name === 'Flutter'}
                   inView={inView}
+                  icon={skill.icon}
                 />
               ))}
             </div>
