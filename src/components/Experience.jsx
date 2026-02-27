@@ -103,105 +103,113 @@ export default function Experience() {
         /* ---- Experience Base (Mobile) ---- */
         .exp__timeline {
           position: relative;
-          padding-left: 2rem;
+          padding-left: 1.5rem;
         }
 
         /* Vertical line — left edge */
         .exp__line {
           position: absolute;
-          left: 6px;
+          left: 4px;
           top: 0;
           bottom: 0;
-          width: 2px;
-          background: var(--glass-border);
+          width: 1.5px;
+          background: linear-gradient(180deg, var(--accent-cyan), var(--accent-violet));
+          opacity: 0.4;
         }
 
         /* Timeline item */
         .exp__item {
           position: relative;
-          margin-bottom: var(--space-md);
+          margin-bottom: 0.75rem;
         }
 
         /* Node */
         .exp__node {
           position: absolute;
-          left: -2rem;
-          top: 1.5rem;
-          width: 12px;
-          height: 12px;
+          left: -1.5rem;
+          top: 1rem;
+          width: 9px;
+          height: 9px;
           border-radius: 50%;
           background: var(--accent-cyan);
-          transform: translateX(1px);
+          box-shadow: 0 0 6px rgba(0, 245, 255, 0.4);
+          transform: translateX(0px);
         }
 
         /* Card */
         .exp__card {
           background: var(--bg-card);
           border: 1px solid var(--glass-border);
-          border-radius: 8px;
-          padding: var(--space-md);
-          transition: border-color 0.3s ease;
+          border-radius: 6px;
+          padding: 0.75rem 0.85rem;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .exp__card:hover {
           border-color: var(--card-hover-border);
+          box-shadow: 0 2px 12px rgba(0, 245, 255, 0.06);
         }
 
         .exp__card-header {
           display: flex;
-          align-items: flex-start;
-          gap: 0.75rem;
-          margin-bottom: 0.5rem;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 0.25rem;
         }
         .exp__card-icon {
           color: var(--accent-cyan);
-          font-size: 1.2rem;
-          margin-top: 0.15rem;
+          font-size: 0.9rem;
           flex-shrink: 0;
         }
         .exp__card-company {
           font-family: var(--font-heading);
-          font-size: var(--text-h2);
+          font-size: 0.85rem;
           font-weight: 600;
           color: var(--text-primary);
+          letter-spacing: 0.3px;
         }
         .exp__card-role {
-          font-size: var(--text-small);
-          color: var(--text-muted);
+          font-size: 0.72rem;
+          color: var(--accent-cyan);
+          opacity: 0.85;
+          font-weight: 500;
         }
         .exp__card-meta {
           font-family: var(--font-mono);
-          font-size: var(--text-mono);
+          font-size: 0.62rem;
           color: var(--text-dim);
-          margin-bottom: var(--space-xs);
+          margin-bottom: 0.4rem;
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
         }
         .exp__card-bullets {
           display: flex;
           flex-direction: column;
-          gap: 0.4rem;
+          gap: 0.2rem;
         }
         .exp__card-bullets li {
-          font-size: var(--text-body);
+          font-size: 0.72rem;
           color: var(--text-muted);
-          padding-left: 1rem;
+          padding-left: 0.85rem;
           position: relative;
-          line-height: 1.6;
+          line-height: 1.5;
         }
         .exp__card-bullets li::before {
           content: '';
           position: absolute;
           left: 0;
-          top: 0.65em;
-          width: 5px;
-          height: 5px;
+          top: 0.5em;
+          width: 4px;
+          height: 4px;
           border-radius: 50%;
           background: var(--accent-cyan);
+          opacity: 0.6;
         }
 
         /* ---- Desktop (1024px) — Centered alternating ---- */
         @media (min-width: 1024px) {
           .exp__timeline {
             padding-left: 0;
-            max-width: 900px;
+            max-width: 720px;
             margin: 0 auto;
           }
 
@@ -211,7 +219,7 @@ export default function Experience() {
           }
 
           .exp__item {
-            width: 48%;
+            width: 46%;
           }
 
           .exp__item--left {
@@ -221,7 +229,7 @@ export default function Experience() {
           }
           .exp__item--left .exp__node {
             left: auto;
-            right: -2.5rem;
+            right: -2rem;
             transform: translateX(50%);
           }
           .exp__item--left .exp__card-header {
@@ -237,7 +245,7 @@ export default function Experience() {
             margin-right: 0;
           }
           .exp__item--right .exp__node {
-            left: -2.5rem;
+            left: -2rem;
             transform: translateX(-50%);
           }
         }

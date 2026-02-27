@@ -75,6 +75,19 @@ export default function Hero() {
 
       {/* Content */}
       <div className="hero__content">
+        <motion.div
+          className="hero__avatar"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <img
+            src="/profileimage.png"
+            alt="Privatus Patrick Cosmas"
+            className="hero__avatar-img"
+          />
+        </motion.div>
+
         <motion.p
           className="hero__greeting"
           initial={{ opacity: 0, y: 20 }}
@@ -153,6 +166,22 @@ export default function Hero() {
           padding: var(--space-lg) var(--space-sm);
           width: 100%;
           max-width: 900px;
+        }
+
+        .hero__avatar {
+          margin-bottom: var(--space-sm);
+          display: flex;
+          justify-content: center;
+        }
+        .hero__avatar-img {
+          width: 110px;
+          height: 110px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 3px solid transparent;
+          background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+                      linear-gradient(135deg, #00F5FF, #7B2FFF) border-box;
+          box-shadow: 0 0 20px rgba(0, 245, 255, 0.15), 0 0 40px rgba(123, 47, 255, 0.08);
         }
 
         .hero__greeting {
@@ -263,6 +292,13 @@ export default function Hero() {
             text-align: left;
             max-width: 1280px;
             padding: var(--space-2xl) 4rem;
+          }
+          .hero__avatar {
+            justify-content: flex-start;
+          }
+          .hero__avatar-img {
+            width: 130px;
+            height: 130px;
           }
           .hero__cta {
             justify-content: flex-start;

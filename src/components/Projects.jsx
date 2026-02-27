@@ -93,7 +93,7 @@ function ProjectCard({ project, index, inView, isTiltEnabled }) {
 
   if (isTiltEnabled) {
     return (
-      <Tilt options={{ max: 12, scale: 1.02, speed: 400 }}>
+      <Tilt options={{ max: 12, scale: 1.02, speed: 400 }} style={{ height: '100%' }}>
         {cardContent}
       </Tilt>
     );
@@ -141,28 +141,30 @@ export default function Projects() {
         .projects__grid {
           display: grid;
           grid-template-columns: 1fr;
-          gap: var(--space-md);
+          gap: 0.75rem;
         }
 
         .projects__card {
           background: var(--bg-card);
           border: 1px solid var(--glass-border);
-          border-radius: 8px;
-          padding: var(--space-md);
+          border-radius: 6px;
+          padding: 0.85rem;
           display: flex;
           flex-direction: column;
-          gap: var(--space-sm);
-          transition: border-color 0.3s ease;
+          gap: 0.5rem;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease;
           position: relative;
+          height: 100%;
         }
         .projects__card:hover {
           border-color: var(--card-hover-border);
+          box-shadow: 0 2px 12px rgba(0, 245, 255, 0.06);
         }
 
         /* Flutter / Mobile Badge */
         .projects__flutter-badge,
         .projects__mobile-badge {
-          font-size: 1.6rem;
+          font-size: 1.1rem;
           color: var(--accent-cyan);
           display: flex;
         }
@@ -172,31 +174,33 @@ export default function Projects() {
 
         .projects__card-title {
           font-family: var(--font-heading);
-          font-size: var(--text-h2);
+          font-size: 0.85rem;
           font-weight: 600;
           color: var(--text-primary);
+          letter-spacing: 0.2px;
         }
 
         /* Stack Badges */
         .projects__stack {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.5rem;
+          gap: 0.35rem;
         }
         .projects__badge {
           font-family: var(--font-mono);
-          font-size: var(--text-mono);
+          font-size: 0.6rem;
           background: var(--bg-secondary);
           color: var(--text-muted);
-          padding: 0.3rem 0.7rem;
-          border-radius: 4px;
+          padding: 0.2rem 0.5rem;
+          border-radius: 3px;
           border: 1px solid var(--glass-border);
+          letter-spacing: 0.3px;
         }
 
         .projects__card-desc {
-          font-size: var(--text-body);
+          font-size: 0.72rem;
           color: var(--text-muted);
-          line-height: 1.65;
+          line-height: 1.55;
           flex: 1;
         }
 
@@ -204,13 +208,13 @@ export default function Projects() {
           display: inline-flex;
           align-items: center;
           font-family: var(--font-heading);
-          font-size: var(--text-body);
+          font-size: 0.72rem;
           font-weight: 500;
           color: var(--bg-primary);
           background: var(--accent-cyan);
-          padding: 0.75rem 1.5rem;
+          padding: 0.5rem 1rem;
           border-radius: 4px;
-          min-height: 48px;
+          min-height: 36px;
           justify-content: center;
           transition: box-shadow 0.2s ease;
           width: 100%;
@@ -237,7 +241,7 @@ export default function Projects() {
             grid-template-columns: repeat(3, 1fr);
           }
           .projects__card-link:hover {
-            box-shadow: 0 0 16px rgba(0, 245, 255, 0.25);
+            box-shadow: 0 0 12px rgba(0, 245, 255, 0.2);
           }
         }
       `}</style>
